@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794648309848,
+      "tag": "0000_aporia_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794744585714,
+      "tag": "0001_restrict_aporia_administrator",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794744642512,
+      "tag": "0002_admin_identity_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794744667575,
+      "tag": "0003_admin_rule_diagnostic_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794904401363,
+      "tag": "0004_tighten_public_reads",
+      "breakpoints": true
+    }
+  ]
+}

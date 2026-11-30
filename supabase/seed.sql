@@ -1,0 +1,1 @@
+-- Production journal starts empty. Content is created through the admin editor.

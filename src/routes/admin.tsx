@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { AdminPanel } from '@/components/admin/admin-panel';
+export const Route=createFileRoute('/admin')({ssr:false,head:()=>({meta:[{title:'APORIA — Admin'},{name:'description',content:'APORIA editorial administration.'},{name:'robots',content:'noindex,nofollow'},{property:'og:title',content:'APORIA — Admin'},{property:'og:description',content:'Private editorial workspace.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:AdminPanel});

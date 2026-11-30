@@ -1,0 +1,4 @@
+create or replace function public.aporia_admin_identity(_email text, _confirmed boolean) returns boolean language sql immutable set search_path=public as $$ select coalesce(lower(_email) = 'alippn3@gmail.com' and _confirmed, false) $$;
+revoke all on function public.aporia_admin_identity(text, boolean) from public;
+grant execute on function public.aporia_admin_identity(text, boolean) to service_role;
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.admin_users a join auth.users u on u.id=a.user_id where a.user_id=auth.uid() and public.aporia_admin_identity(u.email,u.email_confirmed_at is not null)) $$;

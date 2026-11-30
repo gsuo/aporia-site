@@ -1,0 +1,24 @@
+# APORIA migration
+- [x] Fix overlapping mobile admin filters and isolate admin styles from reader art; verified three separate in-flow buttons on mobile.
+- [x] Add clickable setting explanations and direct cover uploads; verified upload, persisted cover, published signed-out display and test cleanup.
+- [x] Separate admin record core, settings, help and cover views; 15 focused domain/routing tests pass.
+- [x] Configure Netlify Functions deployment, media proxy and deployment checklist; 14 public pages and authenticated admin flow verified locally.
+- [ ] Verify actual Netlify deployment (requires a connected Netlify site, external environment variables and recovery redirect URL).
+- [x] Restrict administration to the specified verified email and explain Netlify hosting.
+- [x] Activate the confirmed sole-admin account; verified authenticated /admin access and all six content sections without runtime errors.
+- [x] Restore original reader styling, scroll/pointer effects and endlessly looping MP4 backgrounds; verified playback and loop restart on mobile and desktop, preserving empty content and separate admin.
+- [x] Remove all 21 demo records, clear the seed, and exclude demos from public reads.
+- [x] Isolate admin session/tooling, cancel autosave on deletion/sign-out, and reduce public-page motion work.
+- [x] Verify empty public pages and separate admin entry on mobile and desktop; 10 tests pass.
+- [ ] Faithful bilingual public journal, art, intro, search, categories and series.
+- [x] Cloud schema, supplied placeholder records and access policies.
+- [x] PDF reader with page memory.
+- [ ] Real admin sign-in, editor, content, taxonomy, media and settings.
+- [ ] Metadata, tests, mobile/desktop checks and deployment documentation.
+- [x] First admin account and authenticated dashboard access verified.
+## Remaining production work
+- Exact prototype motion, search highlighting/server search, Arabic plural labels and editor/media refinements are not yet complete.
+- Admin sign-in and article create/upload/publish/read/delete flow verified; settings/taxonomy/PDF/recovery exhaustive checks remain pending.
+- Covers and PDFs use persisted storage paths with fresh signed links on public reads; uploaded bucket files are not confidential under the existing read policies.
+- Public sign-up and anonymous accounts disabled; email confirmation and leaked-password protection enabled.
+- Netlify is configured for Functions, not static-only hosting; actual hosted verification awaits a Netlify site and its environment/redirect settings.

@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "APORIA code archive",
+    "outcome": "migrate",
+    "status": "implemented-partial",
+    "next_action": "Complete exact motion parity, advanced search highlighting and Arabic plurals; refine media insertion and scheduling/editor validation"
+  },
+  {
+    "capability": "schema",
+    "source": "APORIA code archive",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "None: counts confirmed in Cloud"
+  },
+  {
+    "capability": "placeholder records",
+    "source": "APORIA code archive",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "All 21 supplied placeholder records removed at user request; all six content tables verified empty and seed cleared."
+  },
+  {
+    "capability": "auth identities",
+    "source": "APORIA code archive",
+    "outcome": "migrate",
+    "status": "blocked",
+    "next_action": "Create the first admin in More \u2192 Users \u2192 Add user, then grant admin access. No old users were supplied."
+  },
+  {
+    "capability": "authorization",
+    "source": "APORIA code archive",
+    "outcome": "migrate",
+    "status": "implemented-unverified",
+    "next_action": "Exercise admin writes and deny non-admin writes after first account exists"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "partial",
+    "next_action": "Original samples and videos preserved on CDN; workspace owner must allow public buckets before durable public uploads"
+  },
+  {
+    "capability": "external providers",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "preserved",
+    "next_action": "Original hero and Explore videos copied to asset CDN"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "verified",
+    "next_action": "32 sitemap URLs served; public journal paths checked in both locales"
+  },
+  {
+    "capability": "callbacks",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "not-detected",
+    "next_action": "No source production integration detected"
+  },
+  {
+    "capability": "webhooks",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "not-detected",
+    "next_action": "No source production integration detected"
+  },
+  {
+    "capability": "schedules",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "not-detected",
+    "next_action": "No source production integration detected"
+  },
+  {
+    "capability": "secrets",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "not-detected",
+    "next_action": "No source production integration detected"
+  },
+  {
+    "capability": "cutover",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "pending",
+    "next_action": "Publish on Lovable; Netlify static SPA configuration is incompatible with the supported full-stack runtime"
+  },
+  {
+    "capability": "verification",
+    "source": "APORIA code archive",
+    "outcome": "preserve or verify",
+    "status": "partial",
+    "next_action": "9 tests pass; 16 locale page checks, filtering, PDF page memory and hero video passed with no runtime errors. Admin CRUD awaits first admin account."
+  }
+]

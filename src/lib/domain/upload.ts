@@ -1,0 +1,1 @@
+export function uploadLimit(mime:string,bucket:'media'|'pdfs'){return mime.startsWith('image/')?10*1024*1024:bucket==='pdfs'?50*1024*1024:200*1024*1024;}

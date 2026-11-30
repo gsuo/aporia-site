@@ -1,0 +1,1 @@
+grant execute on function public.aporia_admin_identity(text, boolean) to supabase_read_only_user;
