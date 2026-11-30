@@ -395,19 +395,6 @@ export function AdminPanel() {
               variant="editorial"
               size="editorial"
               className="btn ghost"
-              onClick={async () => {
-                const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                  redirectTo: window.location.origin + "/reset-password",
-                });
-                setMessage(error?.message ?? t.checkEmail);
-              }}
-            >
-              {t.forgot}
-            </Button>
-            <Button
-              variant="editorial"
-              size="editorial"
-              className="btn ghost"
               onClick={() => setLocale(locale === "en" ? "ar" : "en")}
             >
               {locale === "en" ? "العربية" : "English"}
