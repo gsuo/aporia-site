@@ -75,13 +75,13 @@ export function ArticleTemplate({
         ? new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
                   entry.target.classList.add("in");
                   observer?.unobserve(entry.target);
                 }
               });
             },
-            { threshold: 0.01, rootMargin: "0px 0px -4% 0px" },
+            { threshold: 0, rootMargin: "0px 0px 12% 0px" },
           )
         : null;
     revealItems.forEach((item) => observer?.observe(item));
