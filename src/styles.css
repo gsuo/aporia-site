@@ -1151,3 +1151,31 @@ textarea.in.title-in{resize:none}.rail{scrollbar-width:none}
   .admin-scope .layout-fields{padding-inline:14px}
   .admin-scope .rt .ap-book-gallery{grid-template-columns:1fr}
 }
+
+/* Article template visual QA fixes. */
+.ap-article-page{padding-top:112px}
+.ap-article-template.is-preview .ap-article-page{padding-top:18px}
+.ap-article-body{grid-column:auto;max-width:none}
+.ap-article-template[lang=ar] h1,.ap-article-template[lang=ar] h2{font-family:var(--cairo);font-weight:600;letter-spacing:0!important;font-kerning:normal}
+.ap-article-template.is-preview .ap-article-hero{min-height:390px;padding:24px;border-radius:22px}
+.ap-article-template.is-preview .ap-article-hero-top{margin-bottom:34px}
+.ap-article-template.is-preview .ap-article-mark{display:none}
+.ap-article-template.is-preview .ap-article-stats{grid-template-columns:repeat(2,1fr)}
+.ap-article-template.is-preview .ap-article-stat{padding:20px 14px}
+.ap-article-template.is-preview .ap-article-stat:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+.ap-article-template.is-preview .ap-article-intro{grid-template-columns:1fr;gap:28px;padding:48px 0 36px}
+.ap-article-template.is-preview .ap-article-principles,.ap-article-template.is-preview .ap-article-feature-row,.ap-article-template.is-preview .ap-article-section-head{grid-template-columns:1fr}
+.ap-article-template.is-preview .ap-article-feature{padding:28px 24px}
+.ap-article-template.is-preview .ap-article-feature-visual{min-height:260px}
+.ap-article-template.is-preview .ap-article-topics{padding-top:56px}
+.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:repeat(2,1fr)}
+.ap-article-template.is-preview .ap-article-topic{min-height:170px;padding:20px}
+.ap-article-template.is-preview .ap-article-start{padding:58px 8px 48px}
+.ap-article-template.is-preview .ap-article-reading{grid-template-columns:1fr;gap:28px}
+.ap-article-template.is-preview .ap-article-toc{order:-1;position:relative;top:auto;max-height:260px}
+.ap-article-template.is-preview .ap-article-section{padding:28px 0 34px}
+.ap-article-template.is-preview .ap-two,.ap-article-template.is-preview .ap-comparison,.ap-article-template.is-preview .ap-evidence-grid{grid-template-columns:1fr}
+.ap-article-template.is-preview .ap-glossary-item{grid-template-columns:1fr;gap:8px}
+.ap-article-template.is-preview .ap-article-end{padding:58px 22px}
+@media(max-width:760px){.ap-article-page{padding-top:96px}.ap-article-template.is-preview .ap-article-page{padding-top:18px}}
+@media(max-width:480px){.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:1fr}.ap-article-template.is-preview .ap-article-topic{min-height:150px}}
