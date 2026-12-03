@@ -194,60 +194,11 @@ export function ArticleLayoutEditor({
       </details>
 
       <details className="layout-group">
-        <summary>{ar ? "المقدمة والملاحظة الجانبية" : "Introduction and side note"}</summary>
+        <summary>{ar ? "المقدمة" : "Introduction"}</summary>
         <div className="layout-fields">
           {textInput("introEyebrow", ar ? "السطر العلوي للمقدمة" : "Introduction eyebrow")}
           {textInput("introTitle", ar ? "عنوان المقدمة" : "Introduction title")}
           {textInput("introBody", ar ? "نص المقدمة" : "Introduction body", { area: true })}
-          <div className="grid2">
-            {textInput("sideTitle", ar ? "عنوان الملاحظة الجانبية" : "Side-note title")}
-            {textInput("sideBody", ar ? "نص الملاحظة الجانبية" : "Side-note body", {
-              area: true,
-            })}
-          </div>
-        </div>
-      </details>
-
-      <details className="layout-group">
-        <summary>{ar ? "البطاقات الأربع" : "Four principle cards"}</summary>
-        <div className="layout-fields">
-          {layout.principles.map((card, index) => (
-            <div className="layout-card-fields" key={index}>
-              <strong>{`${ar ? "البطاقة" : "Card"} ${index + 1}`}</strong>
-              <div className="f">
-                <label>{ar ? "العنوان" : "Title"}</label>
-                <input
-                  className="in"
-                  value={card.title}
-                  placeholder={resolved.principles[index]?.title}
-                  onChange={(event) =>
-                    update({
-                      ...layout,
-                      principles: layout.principles.map((item, itemIndex) =>
-                        itemIndex === index ? { ...item, title: event.target.value } : item,
-                      ),
-                    })
-                  }
-                />
-              </div>
-              <div className="f">
-                <label>{ar ? "النص" : "Body"}</label>
-                <textarea
-                  className="in"
-                  value={card.body}
-                  placeholder={resolved.principles[index]?.body}
-                  onChange={(event) =>
-                    update({
-                      ...layout,
-                      principles: layout.principles.map((item, itemIndex) =>
-                        itemIndex === index ? { ...item, body: event.target.value } : item,
-                      ),
-                    })
-                  }
-                />
-              </div>
-            </div>
-          ))}
         </div>
       </details>
 
