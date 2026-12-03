@@ -1033,6 +1033,13 @@ export function AdminPanel() {
                           previewNode={
                             previewArticle ? (
                               <div className="editor-preview article-preview">
+                                <button
+                                  type="button"
+                                  className="article-preview-close"
+                                  onClick={() => setPreview(false)}
+                                >
+                                  {locale === "ar" ? "إغلاق المعاينة" : "Close preview"}
+                                </button>
                                 <ArticleTemplate
                                   article={previewArticle}
                                   locale={articleLang}
