@@ -10,6 +10,19 @@ const BLOCK_TYPES = new Set([
   'orderedList',
   'horizontalRule',
   'figure',
+  'aporiaCallout',
+  'aporiaTimeline',
+  'aporiaTimelineItem',
+  'aporiaTwo',
+  'aporiaPanel',
+  'aporiaEvidenceGrid',
+  'aporiaEvidenceCard',
+  'aporiaComparison',
+  'aporiaGlossary',
+  'aporiaGlossaryItem',
+  'aporiaBookGallery',
+  'aporiaTable',
+  'aporiaTableRow',
 ]);
 
 function collect(node: RichNode, out: string[]): void {
@@ -57,15 +70,15 @@ function hasMedia(doc: RichDoc | null | undefined): boolean {
 }
 
 /**
- * Walks H2/H3 headings, gives each a unique stable id (Unicode-safe) and returns both the
+ * Walks top-level H2/H3 headings, gives each a unique stable id (Unicode-safe) and returns both the
  * annotated document (so the renderer emits matching `id` attributes) and the table of contents.
  */
 export function prepareDoc(doc: RichDoc): { doc: RichDoc; toc: TocItem[] } {
   const used = new Map<string, number>();
   const toc: TocItem[] = [];
 
-  const visit = (node: RichNode): RichNode => {
-    if (node.type === 'heading') {
+  const visit = (node: RichNode, topLevel = false): RichNode => {
+    if (topLevel && node.type === 'heading') {
       const level = Number(node.attrs?.level ?? 2);
       if (level === 2 || level === 3) {
         const text = nodeText(node);
@@ -77,8 +90,13 @@ export function prepareDoc(doc: RichDoc): { doc: RichDoc; toc: TocItem[] } {
         return { ...node, attrs: { ...node.attrs, id } };
       }
     }
-    return node.content ? { ...node, content: node.content.map(visit) } : node;
+    return node.content ? { ...node, content: node.content.map((child) => visit(child)) } : node;
   };
 
-  return { doc: { ...doc, content: (doc.content ?? []).map(visit) }, toc };
+  return { doc: { ...doc, content: (doc.content ?? []).map((node) => visit(node, true)) }, toc };
+}
+
+/** Allow web, site-relative and in-page links; reject script/data URLs. */
+export function safeUrl(value: unknown): string | undefined {
+  return typeof value === "string" && /^(https?:\/\/|\/|#)/i.test(value) ? value : undefined;
 }

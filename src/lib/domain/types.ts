@@ -2,7 +2,25 @@
 
 export type Locale = 'en' | 'ar';
 export type Status = 'draft' | 'published';
-export interface RichAttrs extends Record<string, unknown> { level?:number;id?:string;dir?:string;src?:string;alt?:string;href?:string; }
+export interface RichAttrs extends Record<string, unknown> {
+  level?: number;
+  id?: string;
+  dir?: string;
+  src?: string | null;
+  alt?: string | null;
+  href?: string | null;
+  variant?: string | null;
+  kind?: string | null;
+  caption?: string | null;
+  citation?: string | null;
+  header?: boolean;
+  eyebrow?: string | null;
+  title?: string | null;
+  intro?: string | null;
+  note?: string | null;
+  author?: string | null;
+  layout?: unknown;
+}
 
 export interface RichMark {
   type: string;
@@ -25,7 +43,7 @@ export type MediaKind = 'image' | 'video' | 'audio';
 export interface MediaItem {
   kind: MediaKind;
   url: string;
-  alt?: string;
+  alt?: string | null;
   poster?: string;
   /** CSS aspect-ratio, e.g. "16/10". */
   ratio?: string;

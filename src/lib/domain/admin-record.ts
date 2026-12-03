@@ -1,5 +1,6 @@
 import type { Json } from "@/integrations/supabase/types";
 import { EMPTY_DOC, type Locale } from "./types";
+import { newArticleDoc } from "./article-layout";
 
 export const contentTables = [
   "articles",
@@ -48,7 +49,10 @@ export function newRecord(
     };
   Object.assign(base, { lang: locale, status: "draft", title: "", published_at: null });
   if (["articles", "thoughts", "practices"].includes(table))
-    Object.assign(base, { body_json: EMPTY_DOC as unknown as Json, body_html: "" });
+    Object.assign(base, {
+      body_json: (table === "articles" ? newArticleDoc() : EMPTY_DOC) as unknown as Json,
+      body_html: "",
+    });
   if (table === "articles")
     Object.assign(base, {
       standfirst: "",
