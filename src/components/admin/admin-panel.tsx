@@ -990,7 +990,7 @@ export function AdminPanel() {
                   {(section === "articles" || section === "books") && (
                     <CoverUpload
                       locale={locale}
-                      url={str(selected, "cover_url")}
+                      url={previewCoverUrl || str(selected, "cover_url")}
                       busy={busy}
                       onUpload={(file) => upload(file, "media", "cover_url")}
                       onUrlChange={(url) => changeMany({ cover_url: url, cover_path: null })}
