@@ -1179,3 +1179,7 @@ textarea.in.title-in{resize:none}.rail{scrollbar-width:none}
 .ap-article-template.is-preview .ap-article-end{padding:58px 22px}
 @media(max-width:760px){.ap-article-page{padding-top:96px}.ap-article-template.is-preview .ap-article-page{padding-top:18px}}
 @media(max-width:480px){.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:1fr}.ap-article-template.is-preview .ap-article-topic{min-height:150px}}
+
+.ap-article-template.is-preview .ap-reveal{opacity:1;transform:none;transition:none}
+.ap-article-template.is-preview section{position:relative}
+.admin-scope .article-preview{overflow:visible}
