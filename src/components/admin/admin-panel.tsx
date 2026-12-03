@@ -35,7 +35,7 @@ import {
 import { adminText } from "@/lib/i18n/admin";
 import { slugify } from "@/lib/domain/slug";
 import { readingMinutes } from "@/lib/domain/richtext";
-import { EMPTY_DOC, type Locale, type RichDoc } from "@/lib/domain/types";
+import { EMPTY_DOC, type Article, type Locale, type RichDoc } from "@/lib/domain/types";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 const RichEditor = lazy(() =>
@@ -51,6 +51,8 @@ import {
 import { SiteSettings } from "./site-settings";
 import { CoverUpload } from "./cover-upload";
 import { FieldHelp } from "./field-help";
+import { ArticleLayoutEditor } from "./article-layout-editor";
+import { ArticleTemplate } from "@/components/site/article-template";
 
 const icons = {
   overview: Home,
@@ -414,6 +416,41 @@ export function AdminPanel() {
       titleOf(r, locale).toLowerCase().includes(q.toLowerCase()),
   );
   const doc = (selected?.["body_json"] ?? EMPTY_DOC) as unknown as RichDoc;
+  const selectedRecord = selected ?? { id: "" };
+  const articleLang: Locale = str(selectedRecord, "lang") === "ar" ? "ar" : "en";
+  const categoryRecord = rows.categories?.find(
+    (category) => str(category, "slug") === str(selectedRecord, "category"),
+  );
+  const seriesRecord = rows.series?.find(
+    (series) => str(series, "slug") === str(selectedRecord, "series"),
+  );
+  const previewCategoryName = categoryRecord ? titleOf(categoryRecord, articleLang) : undefined;
+  const previewSeriesName = seriesRecord ? titleOf(seriesRecord, articleLang) : undefined;
+  const previewArticle: Article | undefined =
+    selected && section === "articles"
+      ? {
+          id: selected.id,
+          lang: articleLang,
+          status: str(selected, "status") === "published" ? "published" : "draft",
+          published_at: str(selected, "published_at") || null,
+          created_at: str(selected, "created_at") || new Date().toISOString(),
+          updated_at: str(selected, "updated_at") || new Date().toISOString(),
+          is_placeholder: selected["is_placeholder"] === true,
+          slug: str(selected, "slug"),
+          title: str(selected, "title"),
+          standfirst: str(selected, "standfirst"),
+          category: str(selected, "category"),
+          series: str(selected, "series") || null,
+          series_order:
+            typeof selected["series_order"] === "number" ? selected["series_order"] : null,
+          cover_url: str(selected, "cover_url") || null,
+          cover_alt: str(selected, "cover_alt"),
+          body_json: doc,
+          featured: selected["featured"] === true,
+          reading_minutes:
+            typeof selected["reading_minutes"] === "number" ? selected["reading_minutes"] : 1,
+        }
+      : undefined;
   return (
     <div className="admin-scope" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <div
@@ -945,6 +982,22 @@ export function AdminPanel() {
                   )}
                   {section === "articles" &&
                     field("cover_alt", locale === "ar" ? "وصف صورة الغلاف" : "Cover description")}
+                  {section === "articles" && previewArticle && (
+                    <ArticleLayoutEditor
+                      article={previewArticle}
+                      doc={doc}
+                      locale={locale}
+                      categoryName={previewCategoryName}
+                      seriesName={previewSeriesName}
+                      onChange={(nextDoc) =>
+                        changeMany({
+                          body_json: nextDoc as unknown as Json,
+                          body_html: "",
+                          reading_minutes: readingMinutes(nextDoc, articleLang),
+                        })
+                      }
+                    />
+                  )}
                   {(section === "articles" ||
                     section === "thoughts" ||
                     section === "practices") && (
@@ -958,18 +1011,32 @@ export function AdminPanel() {
                         <RichEditor
                           key={selected.id}
                           doc={doc}
-                          locale={str(selected, "lang") === "ar" ? "ar" : "en"}
+                          locale={articleLang}
                           preview={preview}
+                          articleTemplate={section === "articles"}
+                          previewNode={
+                            previewArticle ? (
+                              <div className="editor-preview article-preview">
+                                <ArticleTemplate
+                                  article={previewArticle}
+                                  locale={articleLang}
+                                  categoryName={previewCategoryName}
+                                  seriesName={previewSeriesName}
+                                  preview
+                                />
+                              </div>
+                            ) : undefined
+                          }
                           onChange={(d, html) => {
-                            change("body_json", d as unknown as Json);
-                            change("body_html", html);
+                            const values: Record<string, Json> = {
+                              body_json: d as unknown as Json,
+                              body_html: html,
+                            };
                             if (section === "practices")
-                              change("description_json", d as unknown as Json);
+                              values["description_json"] = d as unknown as Json;
                             if (section === "articles")
-                              change(
-                                "reading_minutes",
-                                readingMinutes(d, str(selected, "lang") === "ar" ? "ar" : "en"),
-                              );
+                              values["reading_minutes"] = readingMinutes(d, articleLang);
+                            changeMany(values);
                           }}
                         />
                       </Suspense>
