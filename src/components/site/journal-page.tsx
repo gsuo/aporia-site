@@ -30,7 +30,7 @@ function ArticleDetail({a,locale,data}:{a:Article;locale:Locale;data:JournalCont
  return <ArticleTemplate article={a} locale={locale} categoryName={category?categoryName(category,locale):undefined} seriesName={series?`${seriesTitle(series,locale)} · ${t.part} ${index+1}/${parts.length}`:undefined} seriesNav={seriesNav}/>;
 }
 export function JournalPage({locale,path,data}:{locale:Locale;path:string;data:JournalContent}){
- const t=dictionaries[locale];const [section,slug]=path.split('/');const [searchOpen,setSearchOpen]=useState(false);const [q,setQ]=useState('');const [filter,setFilter]=useState('');const [practice,setPractice]=useState('');
+ const t=dictionaries[locale];const decode=(s?:string)=>{if(!s)return s;try{return decodeURIComponent(s);}catch{return s;}};const [section,rawSlug]=path.split('/');const slug=decode(rawSlug);const [searchOpen,setSearchOpen]=useState(false);const [q,setQ]=useState('');const [filter,setFilter]=useState('');const [practice,setPractice]=useState('');
  const normalized=(s:string)=>s.toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا');const match=(s:string)=>normalized(s).includes(normalized(q));
  const article=section==='essays'&&slug?data.articles.find(a=>a.slug===slug):undefined;const category=section==='category'?data.categories.find(c=>c.slug===slug):undefined;const series=section==='series'&&slug?data.series.find(s=>s.slug===slug):undefined;
  const essays=useMemo(()=>data.articles.filter(a=>(!filter||a.category===filter)&&(!category||a.category===category.slug)&&match(a.title+' '+plainText(a.body_json))),[data.articles,filter,category,q]);
