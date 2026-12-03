@@ -88,6 +88,7 @@ export function AdminPanel() {
   const [settings, setSettings] = useState<Record<string, Json | undefined>>({});
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [previewCoverUrl, setPreviewCoverUrl] = useState("");
   const dirty = useRef(false);
   const current = useRef<ContentRecord | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -118,6 +119,21 @@ export function AdminPanel() {
       .then(setAllowed)
       .catch(() => setAllowed(false));
   }, []);
+  useEffect(() => {
+    const coverPath = selected ? str(selected, "cover_path") : "";
+    setPreviewCoverUrl("");
+    if (!coverPath) return;
+    let cancelled = false;
+    void supabase.storage
+      .from("media")
+      .createSignedUrl(coverPath, 3600)
+      .then(({ data }) => {
+        if (!cancelled && data?.signedUrl) setPreviewCoverUrl(data.signedUrl);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected?.id, selected?.["cover_path"]]);
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
@@ -443,7 +459,7 @@ export function AdminPanel() {
           series: str(selected, "series") || null,
           series_order:
             typeof selected["series_order"] === "number" ? selected["series_order"] : null,
-          cover_url: str(selected, "cover_url") || null,
+          cover_url: previewCoverUrl || str(selected, "cover_url") || null,
           cover_alt: str(selected, "cover_alt"),
           body_json: doc,
           featured: selected["featured"] === true,
