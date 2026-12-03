@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   BookOpen,
   FileText,
@@ -1031,8 +1032,9 @@ export function AdminPanel() {
                           preview={preview}
                           articleTemplate={section === "articles"}
                           previewNode={
-                            previewArticle ? (
-                              <div className="editor-preview article-preview">
+                            previewArticle && typeof document !== "undefined" ? (
+                              createPortal(
+                                <div className="editor-preview article-preview">
                                 <button
                                   type="button"
                                   className="article-preview-close"
@@ -1047,7 +1049,9 @@ export function AdminPanel() {
                                   seriesName={previewSeriesName}
                                   preview
                                 />
-                              </div>
+                                </div>,
+                                document.body,
+                              )
                             ) : undefined
                           }
                           onChange={(d, html) => {
