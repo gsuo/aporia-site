@@ -178,20 +178,6 @@ export function ArticleTemplate({
             <h2>{layout.introTitle}</h2>
             {layout.introBody && <p>{layout.introBody}</p>}
           </div>
-          <aside className="ap-article-side-note">
-            <h3>{layout.sideTitle}</h3>
-            <p>{layout.sideBody}</p>
-          </aside>
-        </section>
-
-        <section className="ap-article-principles ap-reveal">
-          {layout.principles.map((principle, index) => (
-            <article key={`${principle.title}-${index}`}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.body}</p>
-            </article>
-          ))}
         </section>
 
         <section className="ap-article-feature-row ap-reveal">
