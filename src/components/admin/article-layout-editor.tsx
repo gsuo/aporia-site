@@ -194,15 +194,6 @@ export function ArticleLayoutEditor({
       </details>
 
       <details className="layout-group">
-        <summary>{ar ? "المقدمة" : "Introduction"}</summary>
-        <div className="layout-fields">
-          {textInput("introEyebrow", ar ? "السطر العلوي للمقدمة" : "Introduction eyebrow")}
-          {textInput("introTitle", ar ? "عنوان المقدمة" : "Introduction title")}
-          {textInput("introBody", ar ? "نص المقدمة" : "Introduction body", { area: true })}
-        </div>
-      </details>
-
-      <details className="layout-group">
         <summary>{ar ? "بطاقة المدخل والصورة" : "Feature card and image"}</summary>
         <div className="layout-fields">
           {textInput("featureEyebrow", ar ? "السطر العلوي" : "Eyebrow")}
@@ -218,7 +209,7 @@ export function ArticleLayoutEditor({
       </details>
 
       <details className="layout-group">
-        <summary>{ar ? "مسارات المقال الستة" : "Six article paths"}</summary>
+        <summary>{ar ? "بوردات مسارات المقال" : "Article path boards"}</summary>
         <div className="layout-fields">
           {textInput("topicsEyebrow", ar ? "السطر العلوي" : "Eyebrow")}
           {textInput("topicsTitle", ar ? "عنوان المسارات" : "Paths title")}
