@@ -172,14 +172,6 @@ export function ArticleTemplate({
           ))}
         </section>
 
-        <section className="ap-article-intro ap-reveal">
-          <div>
-            <div className="ap-eyebrow">{layout.introEyebrow}</div>
-            <h2>{layout.introTitle}</h2>
-            {layout.introBody && <p>{layout.introBody}</p>}
-          </div>
-        </section>
-
         <section className="ap-article-feature-row ap-reveal">
           <article className="ap-article-feature">
             <div className="ap-eyebrow">{layout.featureEyebrow}</div>
@@ -258,7 +250,7 @@ export function ArticleTemplate({
                 ))}
               </nav>
             ) : (
-              <p>{layout.introTitle}</p>
+              <p>{article.title}</p>
             )}
           </aside>
         </div>
