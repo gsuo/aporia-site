@@ -1232,3 +1232,18 @@ textarea.in.title-in{resize:none}.rail{scrollbar-width:none}
 .ap-article-template.is-preview .ap-article-intro{grid-template-columns:minmax(0,760px)}
 .ap-article-template.is-preview .ap-article-topic{aspect-ratio:1/1;min-height:0}
 @media(max-width:480px){.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:repeat(2,1fr)}.ap-article-template.is-preview .ap-article-topic{min-height:0}}
+ /* Reading paths as boards: two per row, one topic per board (2026-12-11). */
+.ap-article-topic-grid,.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.ap-article-topic,.ap-article-template.is-preview .ap-article-topic{aspect-ratio:auto;min-height:210px;border-radius:8px;padding:28px;background:var(--surface,#fffdf8);box-shadow:0 1px 0 rgb(30 29 27/.04)}
+.ap-article-topic-copy strong{font-size:clamp(20px,2.6vw,27px)}
+.ap-article-topic-copy span{-webkit-line-clamp:4}
+@media(max-width:760px){
+  .ap-article-topic-grid,.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ap-article-topic,.ap-article-template.is-preview .ap-article-topic{min-height:190px;padding:18px}
+  .ap-article-topic-copy strong{font-size:18px}
+  .ap-article-topic-copy span{font-size:13.5px;line-height:1.7}
+}
+@media(max-width:380px){
+  .ap-article-topic-grid,.ap-article-template.is-preview .ap-article-topic-grid{grid-template-columns:1fr}
+  .ap-article-topic,.ap-article-template.is-preview .ap-article-topic{min-height:0}
+}
