@@ -63,6 +63,15 @@ function render(node: RichNode, key: number): ReactNode {
       );
     }
     case "paragraph": {
+      const plain = (node.content ?? []).map((c) => c.text ?? "").join("").trim();
+      if (/^(المصدر|Source)\s*[:：]/.test(plain)) return null;
+      const captionMatch = plain.match(/^(?:تعليق الصورة|Caption)\s*[:：]\s*(.+)$/s);
+      if (captionMatch)
+        return (
+          <p key={key} dir={dir} className="ap-photo-detail">
+            {captionMatch[1]}
+          </p>
+        );
       const className =
         variant === "lead"
           ? "ap-lead"
@@ -90,10 +99,10 @@ function render(node: RichNode, key: number): ReactNode {
       return (
         <figure key={key} className="ap-photo-figure">
           <img src={src} alt={alt} loading="lazy" />
-          {(caption || source) && (
+          {caption && (
             <figcaption>
               {caption && <span className="ap-photo-caption">{caption}</span>}
-              {source && <span className="ap-photo-source">{source}</span>}
+              
             </figcaption>
           )}
         </figure>

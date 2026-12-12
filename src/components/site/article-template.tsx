@@ -224,32 +224,6 @@ export function ArticleTemplate({
           </div>
         </section>
 
-        <section className="ap-article-topics ap-reveal">
-          <div className="ap-article-section-head">
-            <div>
-              <div className="ap-eyebrow">{layout.topicsEyebrow}</div>
-              <h2>{layout.topicsTitle}</h2>
-            </div>
-            <p>{layout.topicsIntro}</p>
-          </div>
-          <div className="ap-article-topic-grid">
-            {layout.topics.map((topic, index) => (
-              <a
-                className="ap-article-topic"
-                href={`#${topic.target || "article"}`}
-                key={`${topic.title}-${index}`}
-              >
-                <span className="ap-article-topic-copy">
-                  <strong>{topic.title}</strong>
-                  <span>{topic.body}</span>
-                </span>
-                <span className="ap-article-topic-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
 
         <div className="ap-article-reading" id="article">
           <div className="ap-article-body prose">
