@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import type { RichDoc, RichNode } from "@/lib/domain/types";
 import { safeUrl } from "@/lib/domain/richtext";
+import { sanitizeCustomHtml } from "@/lib/domain/custom-html";
 
 const attrText = (node: RichNode, key: string): string =>
   typeof node.attrs?.[key] === "string" ? String(node.attrs[key]) : "";
@@ -21,14 +22,15 @@ function render(node: RichNode, key: number): ReactNode {
       if (mark.type === "strike") text = <s>{text}</s>;
       if (mark.type === "link") {
         const href = safeUrl(mark.attrs?.href);
-        text = (
-          <a
-            href={href}
-            {...(href?.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {text}
-          </a>
-        );
+        if (href)
+          text = (
+            <a
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {text}
+            </a>
+          );
       }
     }
     return <Fragment key={key}>{text}</Fragment>;
@@ -83,14 +85,30 @@ function render(node: RichNode, key: number): ReactNode {
       const src = safeUrl(node.attrs?.src);
       const alt = attrText(node, "alt");
       const caption = attrText(node, "caption");
+      const source = attrText(node, "source");
       if (!src) return null;
-      if (!caption)
-        return <img key={key} className="ap-inline-image" src={src} alt={alt} loading="lazy" />;
       return (
         <figure key={key} className="ap-photo-figure">
           <img src={src} alt={alt} loading="lazy" />
-          <figcaption>{caption}</figcaption>
+          {(caption || source) && (
+            <figcaption>
+              {caption && <span className="ap-photo-caption">{caption}</span>}
+              {source && <span className="ap-photo-source">{source}</span>}
+            </figcaption>
+          )}
         </figure>
+      );
+    }
+    case "aporiaHtml": {
+      const html = sanitizeCustomHtml(attrText(node, "html"));
+      if (!html.trim()) return null;
+      return (
+        <div
+          key={key}
+          className="ap-custom-html"
+          dir={dir}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
       );
     }
     case "blockquote": {

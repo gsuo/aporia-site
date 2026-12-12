@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Article, Locale } from "@/lib/domain/types";
 import { prepareArticleSections, resolveArticleLayout } from "@/lib/domain/article-layout";
 import { readingMinutes, safeUrl } from "@/lib/domain/richtext";
@@ -37,6 +37,64 @@ function AbstractArt({ className = "" }: { className?: string }) {
         <path d="M472 128h152M548 52v152" strokeWidth=".8" opacity=".2" />
       </g>
     </svg>
+  );
+}
+
+function AutoScroll({ locale }: { locale: Locale }) {
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(40); // px per second
+  const reduced =
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    if (!playing || reduced) return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      window.scrollBy(0, speed * dt);
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        setPlaying(false);
+        return;
+      }
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    const stop = () => setPlaying(false);
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+    window.addEventListener("keydown", stop);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+  }, [playing, speed, reduced]);
+  if (reduced) return null;
+  const ar = locale === "ar";
+  return (
+    <div
+      className="ap-autoscroll"
+      role="group"
+      aria-label={ar ? "التمرير التلقائي" : "Auto scroll"}
+    >
+      <button type="button" onClick={() => setPlaying((v) => !v)} aria-pressed={playing}>
+        {playing ? (ar ? "إيقاف" : "Pause") : ar ? "تمرير تلقائي" : "Auto scroll"}
+      </button>
+      <label>
+        <span>{ar ? "السرعة" : "Speed"}</span>
+        <input
+          type="range"
+          min={10}
+          max={120}
+          step={5}
+          value={speed}
+          onChange={(e) => setSpeed(Number(e.target.value))}
+          aria-label={ar ? "سرعة التمرير" : "Scroll speed"}
+        />
+      </label>
+    </div>
   );
 }
 
@@ -112,7 +170,6 @@ export function ArticleTemplate({
   }, [preview, article.id, article.body_json]);
 
   const cover = safeUrl(article.cover_url);
-  const featureImage = safeUrl(layout.featureImageUrl);
   const date = article.published_at || article.created_at;
   const formattedDate = date
     ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
@@ -133,9 +190,16 @@ export function ArticleTemplate({
       dir={article.lang === "ar" ? "rtl" : "ltr"}
     >
       {!preview && <div className="ap-article-progress" aria-hidden="true" />}
+      {!preview && <AutoScroll locale={locale} />}
       <div className="ap-article-page">
         <section className="ap-article-hero ap-reveal">
-          {cover && <img className="ap-article-hero-cover" src={cover} alt="" />}
+          {cover && (
+            <img
+              className="ap-article-hero-cover"
+              src={cover}
+              alt={article.cover_alt || article.title}
+            />
+          )}
           <div className="ap-article-hero-shade" aria-hidden="true" />
           <AbstractArt className="ap-article-hero-art" />
           <div className="ap-article-hero-copy">
@@ -158,33 +222,6 @@ export function ArticleTemplate({
               {article.is_placeholder && <span>{placeholderLabel}</span>}
             </div>
           </div>
-        </section>
-
-        <section
-          className="ap-article-stats ap-reveal"
-          aria-label={locale === "ar" ? "أرقام المقال" : "Article figures"}
-        >
-          {layout.stats.map((stat, index) => (
-            <div className="ap-article-stat" key={`${stat.value}-${stat.label}-${index}`}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
-        </section>
-
-        <section className="ap-article-feature-row ap-reveal">
-          <article className="ap-article-feature">
-            <div className="ap-eyebrow">{layout.featureEyebrow}</div>
-            <h2>{layout.featureTitle}</h2>
-            <p>{layout.featureBody}</p>
-          </article>
-          <figure className="ap-article-feature-visual">
-            {featureImage ? (
-              <img src={featureImage} alt={layout.featureImageAlt || article.cover_alt || ""} />
-            ) : (
-              <AbstractArt />
-            )}
-          </figure>
         </section>
 
         <section className="ap-article-topics ap-reveal">
@@ -212,13 +249,6 @@ export function ArticleTemplate({
               </a>
             ))}
           </div>
-        </section>
-
-        <section className="ap-article-start ap-reveal">
-          <h2>{layout.startTitle}</h2>
-          <a className="ap-article-pill" href="#article">
-            {layout.startLabel}
-          </a>
         </section>
 
         <div className="ap-article-reading" id="article">
