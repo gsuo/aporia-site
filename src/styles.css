@@ -1275,3 +1275,8 @@ textarea.in.title-in{resize:none}.rail{scrollbar-width:none}
 .ap-autoscroll input[type=range]{width:84px;accent-color:var(--earth,#b4552d)}
 @media(max-width:560px){.ap-autoscroll label span{display:none}.ap-autoscroll input[type=range]{width:60px}}
 @media(prefers-reduced-motion:reduce){.ap-autoscroll{display:none}}
+
+/* menu glass separation + full options incl. language */
+.capsule{background:rgb(243 240 234/.55);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);border:1px solid rgb(255 255 255/.55);box-shadow:0 18px 50px rgb(30 29 27/.22),inset 0 1px 0 rgb(255 255 255/.8)}
+.capsule.open{height:auto;max-height:calc(100dvh - 24px);overflow-y:auto}
+.capsule .links a.loc{font-size:20px;padding-top:16px;margin-top:8px;border-top:1px solid rgb(30 29 27/.14);color:var(--earth);font-weight:600}
