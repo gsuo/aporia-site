@@ -5,5 +5,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NITRO_PRESET = "netlify"
+  # Public canonical origin for SEO (canonical/hreflang/OG/sitemap). Not a secret.
+  VITE_PUBLIC_SITE_URL = "https://aa9.netlify.app"
 
 # Media is hosted on Netlify itself now (public/media/) — no external proxy.
