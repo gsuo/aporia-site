@@ -152,63 +152,6 @@ export function ArticleLayoutEditor({
       </details>
 
       <details className="layout-group">
-        <summary>{ar ? "شريط الأرقام الأربعة" : "Four-stat strip"}</summary>
-        <div className="layout-fields">
-          {layout.stats.map((stat, index) => (
-            <div className="grid2" key={index}>
-              <div className="f">
-                <label>{`${ar ? "القيمة" : "Value"} ${index + 1}`}</label>
-                <input
-                  className="in"
-                  value={stat.value}
-                  placeholder={resolved.stats[index]?.value}
-                  onChange={(event) =>
-                    update({
-                      ...layout,
-                      stats: layout.stats.map((item, itemIndex) =>
-                        itemIndex === index ? { ...item, value: event.target.value } : item,
-                      ),
-                    })
-                  }
-                />
-              </div>
-              <div className="f">
-                <label>{`${ar ? "الوصف" : "Label"} ${index + 1}`}</label>
-                <input
-                  className="in"
-                  value={stat.label}
-                  placeholder={resolved.stats[index]?.label}
-                  onChange={(event) =>
-                    update({
-                      ...layout,
-                      stats: layout.stats.map((item, itemIndex) =>
-                        itemIndex === index ? { ...item, label: event.target.value } : item,
-                      ),
-                    })
-                  }
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </details>
-
-      <details className="layout-group">
-        <summary>{ar ? "بطاقة المدخل والصورة" : "Feature card and image"}</summary>
-        <div className="layout-fields">
-          {textInput("featureEyebrow", ar ? "السطر العلوي" : "Eyebrow")}
-          {textInput("featureTitle", ar ? "عنوان بطاقة المدخل" : "Feature title")}
-          {textInput("featureBody", ar ? "نص بطاقة المدخل" : "Feature body", { area: true })}
-          {textInput("featureImageUrl", ar ? "رابط صورة المدخل" : "Feature image URL", {
-            placeholder: ar
-              ? "تُستخدم زخرفة APORIA تلقائيًا"
-              : "APORIA artwork is used automatically",
-          })}
-          {textInput("featureImageAlt", ar ? "وصف صورة المدخل" : "Feature image description")}
-        </div>
-      </details>
-
-      <details className="layout-group">
         <summary>{ar ? "بوردات مسارات المقال" : "Article path boards"}</summary>
         <div className="layout-fields">
           {textInput("topicsEyebrow", ar ? "السطر العلوي" : "Eyebrow")}
@@ -288,12 +231,8 @@ export function ArticleLayoutEditor({
       </details>
 
       <details className="layout-group">
-        <summary>{ar ? "بداية القراءة والخاتمة" : "Reading start and ending"}</summary>
+        <summary>{ar ? "الخاتمة" : "Ending"}</summary>
         <div className="layout-fields">
-          <div className="grid2">
-            {textInput("startTitle", ar ? "عنوان بداية القراءة" : "Reading-start title")}
-            {textInput("startLabel", ar ? "نص زر البداية" : "Start button label")}
-          </div>
           {textInput("endEyebrow", ar ? "السطر العلوي للخاتمة" : "Ending eyebrow")}
           {textInput("endTitle", ar ? "عنوان الخاتمة" : "Ending title")}
           {textInput("endBody", ar ? "نص الخاتمة" : "Ending body", { area: true })}

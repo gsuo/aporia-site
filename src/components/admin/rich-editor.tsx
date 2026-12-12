@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
@@ -26,6 +26,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { RichContent } from "@/components/site/rich-content";
 import { readingMinutes, countWords, plainText } from "@/lib/domain/richtext";
+import { sanitizeCustomHtml } from "@/lib/domain/custom-html";
 import type { RichDoc, RichNode, Locale } from "@/lib/domain/types";
 
 const Direction = Extension.create({
@@ -271,6 +272,12 @@ const ArticleImage = Image.extend({
   addAttributes() {
     return {
       ...this.parent?.(),
+      source: {
+        default: null,
+        parseHTML: (element: HTMLElement) => element.getAttribute("data-source"),
+        renderHTML: (attrs: Record<string, unknown>) =>
+          attrs["source"] ? { "data-source": attrs["source"] } : {},
+      },
       caption: {
         default: null,
         parseHTML: (element: HTMLElement) =>
@@ -302,16 +309,48 @@ const ArticleImage = Image.extend({
   renderHTML({ HTMLAttributes }) {
     const {
       caption,
+      source,
       "data-caption": _dataCaption,
+      "data-source": _dataSource,
       ...attrs
     } = HTMLAttributes as Record<string, unknown>;
-    if (!caption) return ["img", attrs];
+    if (!caption && !source) return ["img", attrs];
     return [
       "figure",
       { class: "ap-photo-figure" },
       ["img", attrs],
-      ["figcaption", {}, String(caption)],
+      [
+        "figcaption",
+        {},
+        ...(caption ? [["span", { class: "ap-photo-caption" }, String(caption)]] : []),
+        ...(source ? [["span", { class: "ap-photo-source" }, String(source)]] : []),
+      ],
     ] as never;
+  },
+});
+
+const AporiaHtml = Node.create({
+  name: "aporiaHtml",
+  group: "block",
+  atom: true,
+  selectable: true,
+  draggable: true,
+  addAttributes() {
+    return { html: textAttr("html") };
+  },
+  parseHTML() {
+    return [{ tag: '[data-node="aporiaHtml"]' }];
+  },
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      "div",
+      mergeAttributes(HTMLAttributes, {
+        "data-node": "aporiaHtml",
+        class: "ap-custom-html ap-custom-html-editor",
+        contenteditable: "false",
+      }),
+      "كتلة HTML مخصصة · Custom HTML block",
+    ];
   },
 });
 
@@ -336,6 +375,7 @@ const extensions = [
   AporiaTable,
   AporiaTableRow,
   AporiaTableCell,
+  AporiaHtml,
 ];
 
 const paragraph = (text: string, variant?: string): RichNode => ({
@@ -371,6 +411,7 @@ export function RichEditor({
   previewNode,
 }: RichEditorProps) {
   const ar = locale === "ar";
+  const [htmlDraft, setHtmlDraft] = useState<string | null>(null);
   const editor = useEditor({
     extensions,
     content: doc,
@@ -446,14 +487,14 @@ export function RichEditor({
     const src = ask(ar ? "رابط الصورة" : "Image URL");
     if (!src || !/^(https?:\/\/|\/)/i.test(src)) return;
     const alt = ask(ar ? "وصف الصورة" : "Image description") || "";
-    const caption =
-      ask(ar ? "تعليق الصورة والمصدر (اختياري)" : "Caption and source (optional)") || "";
+    const caption = ask(ar ? "تعليق الصورة (اختياري)" : "Caption (optional)") || "";
+    const source = ask(ar ? "مصدر الصورة (اختياري)" : "Image source (optional)") || "";
     editor
       ?.chain()
       .focus()
       .insertContent({
         type: "image",
-        attrs: { src, alt, ...(caption ? { caption } : {}) },
+        attrs: { src, alt, ...(caption ? { caption } : {}), ...(source ? { source } : {}) },
       } as never)
       .run();
   };
@@ -494,12 +535,12 @@ export function RichEditor({
       const attrs = editor.getAttributes("image") as Record<string, string>;
       const alt = ask(ar ? "وصف الصورة" : "Image description", attrs["alt"] || "");
       if (alt === null) return;
-      const caption =
-        ask(ar ? "تعليق الصورة والمصدر" : "Caption and source", attrs["caption"] || "") || "";
+      const caption = ask(ar ? "تعليق الصورة" : "Caption", attrs["caption"] || "") || "";
+      const source = ask(ar ? "مصدر الصورة" : "Image source", attrs["source"] || "") || "";
       editor
         .chain()
         .focus()
-        .updateAttributes("image", { alt, caption: caption || null })
+        .updateAttributes("image", { alt, caption: caption || null, source: source || null })
         .run();
       return;
     }
@@ -554,7 +595,8 @@ export function RichEditor({
       label: "Link",
       icon: LinkIcon,
       run: () => {
-        const href = ask(ar ? "الرابط" : "Link URL");
+        const current = editor?.getAttributes("link")["href"] as string | undefined;
+        const href = ask(ar ? "الرابط" : "Link URL", current || "https://");
         if (href === null) return;
         if (!href) editor?.chain().focus().unsetLink().run();
         else if (/^(https?:\/\/|\/|#)/i.test(href)) editor?.chain().focus().setLink({ href }).run();
@@ -801,6 +843,15 @@ export function RichEditor({
         });
       },
     },
+    {
+      label: ar ? "كتلة HTML" : "HTML block",
+      run: () =>
+        setHtmlDraft(
+          editor?.isActive("aporiaHtml")
+            ? String(editor.getAttributes("aporiaHtml")["html"] || "")
+            : '<div class="ap-panel">\n  <h3>عنوان</h3>\n  <p>اكتب هنا</p>\n  <button type="button">زر</button>\n</div>',
+        ),
+    },
     { label: ar ? "تحرير الكتلة المحددة" : "Edit selected block", run: editSelectedBlock },
   ];
 
@@ -839,6 +890,45 @@ export function RichEditor({
                 {tool.label}
               </Button>
             ))}
+          </div>
+        )}
+        {htmlDraft !== null && (
+          <div className="ap-html-block-editor">
+            <label htmlFor="ap-html-draft">
+              {ar
+                ? "HTML مخصص: خانة أو زر أو واجهة تفاعلية. تُحذف السكربتات تلقائيًا."
+                : "Custom HTML: a box, button or interactive element. Scripts are stripped."}
+            </label>
+            <textarea
+              id="ap-html-draft"
+              className="in"
+              dir="ltr"
+              rows={8}
+              value={htmlDraft}
+              onChange={(event) => setHtmlDraft(event.target.value)}
+            />
+            <div
+              className="ap-custom-html ap-html-preview"
+              dangerouslySetInnerHTML={{ __html: sanitizeCustomHtml(htmlDraft) }}
+            />
+            <div className="ap-html-block-actions">
+              <Button
+                variant="editorial"
+                size="editorial"
+                onClick={() => {
+                  const html = sanitizeCustomHtml(htmlDraft);
+                  if (editor?.isActive("aporiaHtml"))
+                    editor.chain().focus().updateAttributes("aporiaHtml", { html }).run();
+                  else insert({ type: "aporiaHtml", attrs: { html } });
+                  setHtmlDraft(null);
+                }}
+              >
+                {ar ? "إدراج في المقال" : "Insert into article"}
+              </Button>
+              <Button variant="editorial" size="editorial" onClick={() => setHtmlDraft(null)}>
+                {ar ? "إلغاء" : "Cancel"}
+              </Button>
+            </div>
           </div>
         )}
         <EditorContent editor={editor} />
