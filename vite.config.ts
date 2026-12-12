@@ -11,7 +11,11 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   // The sandbox retains its managed target; external Netlify builds use Functions.
-  ...(process.env["NETLIFY"] === "true" ? { nitro: { preset: "netlify" } } : {}),
+  ...(process.env["NETLIFY"] === "true"
+    ? { nitro: { preset: "netlify" } }
+    : process.env["VERCEL"] === "1"
+      ? { nitro: { preset: "vercel" } }
+      : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
