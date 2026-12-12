@@ -7,7 +7,7 @@
   --line:rgba(30,29,27,.14);--earth:oklch(0.592 0.036 80);--night:oklch(0.197 0.004 85);--night-ink:oklch(0.922 0.013 85);
   --serif:'Newsreader','Lora','Iowan Old Style',Georgia,serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --cairo:'Cairo','Noto Sans Arabic','DejaVu Sans',system-ui,sans-serif;
+  --cairo:'IBM Plex Sans Arabic','Cairo','Noto Sans Arabic','DejaVu Sans',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);--sheet:cubic-bezier(.32,.72,0,1);
   --gut:20px;--max:1360px;
   --t-label:.22em;--t-wide:.34em;--t-display:-.035em;--t-title:-.03em;--upper:uppercase;--ital:italic;
@@ -1284,3 +1284,8 @@ textarea.in.title-in{resize:none}.rail{scrollbar-width:none}
 /* language option in site typeface */
 .capsule .links a.loc{font-family:var(--serif);font-size:26px;letter-spacing:0}
 .pill .loc{font-family:var(--serif);font-size:14px}
+
+/* tiny photo detail, no source line */
+.ap-photo-detail,.ap-photo-figure figcaption{font-size:11px!important;line-height:1.7;color:var(--muted);margin-top:6px}
+.capsule .links{padding-bottom:28px}
+.capsule.open{max-height:calc(100dvh - 16px)}
