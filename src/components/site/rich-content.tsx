@@ -84,7 +84,7 @@ function render(node: RichNode, key: number): ReactNode {
     case "image": {
       const src = safeUrl(node.attrs?.src);
       const alt = attrText(node, "alt");
-      const caption = attrText(node, "caption");
+      const caption = attrText(node, "caption")?.replace(/^\s*(تعليق الصورة|Caption)\s*[:：\-]\s*/i, "");
       const source = attrText(node, "source");
       if (!src) return null;
       return (

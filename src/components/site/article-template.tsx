@@ -42,7 +42,7 @@ function AbstractArt({ className = "" }: { className?: string }) {
 
 function AutoScroll({ locale }: { locale: Locale }) {
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState(40); // px per second
+  const [speed, setSpeed] = useState(70); // px per second
   const reduced =
     typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
@@ -86,9 +86,9 @@ function AutoScroll({ locale }: { locale: Locale }) {
         <span>{ar ? "السرعة" : "Speed"}</span>
         <input
           type="range"
-          min={10}
-          max={120}
-          step={5}
+          min={15}
+          max={650}
+          step={10}
           value={speed}
           onChange={(e) => setSpeed(Number(e.target.value))}
           aria-label={ar ? "سرعة التمرير" : "Scroll speed"}
